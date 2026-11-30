@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Read Stories | AKS Stories</title>
+  <style>
+    :root {
+      --primary-blue: #0066cc;
+      --deep-blue: #003366;
+      --glass-card: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.7);
+      --text-dark: #0f2942;
+      --text-muted: #3b5978;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #cce5ff 0%, #ffffff 45%, #80bfff 100%);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: -1;
+      opacity: 0.7;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #0077ff; top: -60px; left: -60px; }
+    .orb-2 { width: 400px; height: 400px; background: #66b3ff; bottom: -100px; right: -80px; }
+
+    header {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto 30px auto;
+      padding: 15px 30px;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 51, 102, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand img {
+      height: 55px;
+      width: 55px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      color: var(--deep-blue);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--deep-blue);
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: all 0.25s ease;
+    }
+
+    nav a.active, nav a:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .glass-section {
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 51, 102, 0.12);
+    }
+
+    .section-header {
+      border-bottom: 1px solid rgba(0, 102, 204, 0.2);
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 102, 204, 0.15);
+      color: var(--primary-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      color: var(--deep-blue);
+    }
+
+    .cta-link {
+      text-decoration: none;
+      background: linear-gradient(135deg, #0066cc, #004c99);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .story-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .story-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0, 51, 102, 0.06);
+    }
+
+    .story-card h3 {
+      font-size: 1.25rem;
+      color: var(--primary-blue);
+      margin-bottom: 6px;
+    }
+
+    .story-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .insta-badge {
+      color: #0066cc;
+      background: rgba(0, 102, 204, 0.1);
+      padding: 2px 9px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .insta-badge:hover {
+      background: rgba(0, 102, 204, 0.2);
+    }
+
+    .story-card p {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+      white-space: pre-line;
+      word-wrap: break-word;
+    }
+
+    /* Footer Copyright */
+    footer {
+      width: 100%;
+      max-width: 1000px;
+      margin: 35px auto 0 auto;
+      padding: 18px 25px;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 51, 102, 0.08);
+    }
+
+    footer span {
+      color: var(--deep-blue);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header>
+    <div class="brand">
+      <a href="https://ibb.co/ZzFwFTTR" target="_blank" rel="noopener noreferrer">
+        <img src="https://i.ibb.co/jkQxQ449/file-00000000081482118b98829581e4c0bf.png" alt="Website Logo" border="0">
+      </a>
+      <div>
+        <h1>AKS Stories</h1>
+        <small style="color: var(--text-muted);">Read • Write • Build Your Website</small>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html" class="active">1. Read Stories</a>
+      <a href="write.html">2. Write Story</a>
+      <a href="website.html">3. Get Website (₹200)</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="glass-section">
+      <div class="section-header">
+        <div>
+          <span class="badge">Page 1 • Story Library</span>
+          <h2>Published Stories</h2>
+        </div>
+        <a href="write.html" class="cta-link">+ Write Your Story</a>
+      </div>
+
+      <div id="storyFeed" class="story-feed"></div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 <span>AKS Stories</span>. All Rights Reserved. | Read • Write • Custom Websites at ₹200
+  </footer>
+
+  <script>
+    // Soft Glass Tap Sound on any click/tap
+    let audioCtx = null;
+    function playTapSound() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(340, audioCtx.currentTime + 0.07);
+
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.075);
+      } catch (e) {}
+    }
+    document.addEventListener('pointerdown', playTapSound);
+
+    const defaultStories = [
+      {
+        title: "The Midnight Train from Jaipur",
+        author: "Aarav Sharma",
+        insta: "aarav.writes",
+        words: 37,
+        content: "The platform was quiet except for the distant whistle of the engine. When Arjun boarded coach S4, he found an old leather diary left behind on the window seat—its first page addressed directly to him."
+      },
+      {
+        title: "Monsoon Over Marine Drive",
+        author: "Priya Nair",
+        insta: "priya.stories",
+        words: 35,
+        content: "Every July, the sea waves crashed higher against the promenade. Under a shared blue umbrella, two strangers realized they had been catching the exact same 6:15 PM local train for three years."
+      }
+    ];
+
+    const savedStories = JSON.parse(localStorage.getItem('blueglass_stories')) || [];
+    const allStories = [...savedStories, ...defaultStories];
+    const storyFeed = document.getElementById('storyFeed');
+
+    allStories.forEach(story => {
+      const article = document.createElement('article');
+      article.className = 'story-card';
+
+      const h3 = document.createElement('h3');
+      h3.textContent = story.title;
+
+      const metaDiv = document.createElement('div');
+      metaDiv.className = 'story-meta';
+
+      const authorSpan = document.createElement('span');
+      authorSpan.textContent = `By ${story.author} • `;
+
+      const instaLink = document.createElement('a');
+      instaLink.href = `https://instagram.com/${encodeURIComponent(story.insta)}`;
+      instaLink.target = '_blank';
+      instaLink.rel = 'noopener noreferrer';
+      instaLink.className = 'insta-badge';
+      instaLink.textContent = `@${story.insta}`;
+
+      authorSpan.appendChild(instaLink);
+
+      const wordsSpan = document.createElement('span');
+      wordsSpan.textContent = `${Number(story.words).toLocaleString()} words`;
+
+      metaDiv.appendChild(authorSpan);
+      metaDiv.appendChild(wordsSpan);
+
+      const p = document.createElement('p');
+      p.textContent = story.content;
+
+      article.appendChild(h3);
+      article.appendChild(metaDiv);
+      article.appendChild(p);
+      storyFeed.appendChild(article);
+    });
+  </script>
+</body>
+</html>

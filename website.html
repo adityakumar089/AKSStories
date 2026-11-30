@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Website ₹200 | AKS Stories</title>
+  <style>
+    :root {
+      --primary-blue: #0066cc;
+      --deep-blue: #003366;
+      --glass-card: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.7);
+      --text-dark: #0f2942;
+      --text-muted: #3b5978;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #cce5ff 0%, #ffffff 45%, #80bfff 100%);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: -1;
+      opacity: 0.7;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #0077ff; top: -60px; left: -60px; }
+    .orb-2 { width: 400px; height: 400px; background: #66b3ff; bottom: -100px; right: -80px; }
+
+    header {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto 30px auto;
+      padding: 15px 30px;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 51, 102, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand img {
+      height: 55px;
+      width: 55px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      color: var(--deep-blue);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--deep-blue);
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: all 0.25s ease;
+    }
+
+    nav a.active, nav a:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 650px;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .glass-section {
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 51, 102, 0.12);
+    }
+
+    .section-header {
+      border-bottom: 1px solid rgba(0, 102, 204, 0.2);
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 102, 204, 0.15);
+      color: var(--primary-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      color: var(--deep-blue);
+    }
+
+    .price-banner {
+      background: linear-gradient(135deg, rgba(0, 102, 204, 0.15), rgba(255, 255, 255, 0.75));
+      border: 1px solid rgba(0, 102, 204, 0.3);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .price-tag {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-blue);
+    }
+
+    .price-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--deep-blue);
+    }
+
+    .req-star {
+      color: #cc0000;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 102, 204, 0.25);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-dark);
+      font-size: 0.96rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input:focus {
+      border-color: var(--primary-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #0066cc, #004c99);
+      color: #ffffff;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 6px 15px rgba(0, 102, 204, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #0077ee, #0059b3);
+      transform: translateY(-2px);
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 15px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(0, 153, 76, 0.15);
+      border: 1px solid rgba(0, 153, 76, 0.4);
+      color: #004d26;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Footer Copyright */
+    footer {
+      width: 100%;
+      max-width: 1000px;
+      margin: 35px auto 0 auto;
+      padding: 18px 25px;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 51, 102, 0.08);
+    }
+
+    footer span {
+      color: var(--deep-blue);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header>
+    <div class="brand">
+      <a href="https://ibb.co/ZzFwFTTR" target="_blank" rel="noopener noreferrer">
+        <img src="https://i.ibb.co/jkQxQ449/file-00000000081482118b98829581e4c0bf.png" alt="Website Logo" border="0">
+      </a>
+      <div>
+        <h1>AKS Stories</h1>
+        <small style="color: var(--text-muted);">Read • Write • Build Your Website</small>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">1. Read Stories</a>
+      <a href="write.html">2. Write Story</a>
+      <a href="website.html" class="active">3. Get Website (₹200)</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="glass-section">
+      <div class="section-header">
+        <span class="badge">Page 3 • Web Service</span>
+        <h2>Get Your Own Website</h2>
+      </div>
+
+      <div class="price-banner">
+        <div class="price-tag">₹200 Only</div>
+        <div class="price-sub">Fill the form below and we will contact you directly in DM for details & payment.</div>
+      </div>
+
+      <form id="websiteOrderForm">
+        <div class="form-group">
+          <label for="clientName">Name <span class="req-star">*</span></label>
+          <input type="text" id="clientName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="websiteUse">Website Use <span class="req-star">*</span></label>
+          <input type="text" id="websiteUse" placeholder="e.g., Portfolio, Business, Blog, Shop" required />
+        </div>
+
+        <div class="form-group">
+          <label for="mobileNumber">Mobile Number <span class="req-star">*</span></label>
+          <input type="tel" id="mobileNumber" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required />
+        </div>
+
+        <button type="submit" class="btn">Submit Request (₹200)</button>
+      </form>
+
+      <div id="orderStatus" class="status-msg">
+        Thank you! Your request has been submitted. We will contact you in DM shortly.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 <span>AKS Stories</span>. All Rights Reserved. | Read • Write • Custom Websites at ₹200
+  </footer>
+
+  <script>
+    // Soft Glass Tap Sound on any click/tap
+    let audioCtx = null;
+    function playTapSound() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(340, audioCtx.currentTime + 0.07);
+
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.075);
+      } catch (e) {}
+    }
+    document.addEventListener('pointerdown', playTapSound);
+
+    const websiteOrderForm = document.getElementById('websiteOrderForm');
+    const orderStatus = document.getElementById('orderStatus');
+
+    websiteOrderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      websiteOrderForm.reset();
+      orderStatus.style.display = 'block';
+      setTimeout(() => {
+        orderStatus.style.display = 'none';
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

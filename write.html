@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write Story | AKS Stories</title>
+  <style>
+    :root {
+      --primary-blue: #0066cc;
+      --deep-blue: #003366;
+      --glass-card: rgba(255, 255, 255, 0.58);
+      --glass-border: rgba(255, 255, 255, 0.7);
+      --text-dark: #0f2942;
+      --text-muted: #3b5978;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #cce5ff 0%, #ffffff 45%, #80bfff 100%);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: -1;
+      opacity: 0.7;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #0077ff; top: -60px; left: -60px; }
+    .orb-2 { width: 400px; height: 400px; background: #66b3ff; bottom: -100px; right: -80px; }
+
+    header {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto 30px auto;
+      padding: 15px 30px;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 51, 102, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .brand img {
+      height: 55px;
+      width: 55px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 102, 204, 0.2);
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      color: var(--deep-blue);
+    }
+
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--deep-blue);
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      transition: all 0.25s ease;
+    }
+
+    nav a.active, nav a:hover {
+      background: var(--primary-blue);
+      color: #ffffff;
+      border-color: var(--primary-blue);
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .glass-section {
+      background: var(--glass-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 51, 102, 0.12);
+    }
+
+    .section-header {
+      border-bottom: 1px solid rgba(0, 102, 204, 0.2);
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 102, 204, 0.15);
+      color: var(--primary-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 1.6rem;
+      color: var(--deep-blue);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--deep-blue);
+    }
+
+    .req-star {
+      color: #cc0000;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 102, 204, 0.25);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-dark);
+      font-size: 0.96rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary-blue);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 240px;
+      line-height: 1.6;
+    }
+
+    .word-counter-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .word-counter-bar.limit-exceeded {
+      color: #cc0000;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #0066cc, #004c99);
+      color: #ffffff;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 6px 15px rgba(0, 102, 204, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #0077ee, #0059b3);
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      background: #8aa8c7;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(204, 0, 0, 0.12);
+      border: 1px solid rgba(204, 0, 0, 0.35);
+      color: #990000;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(0, 153, 76, 0.15);
+      border: 1px solid rgba(0, 153, 76, 0.4);
+      color: #004d26;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Footer Copyright */
+    footer {
+      width: 100%;
+      max-width: 1000px;
+      margin: 35px auto 0 auto;
+      padding: 18px 25px;
+      background: var(--glass-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0, 51, 102, 0.08);
+    }
+
+    footer span {
+      color: var(--deep-blue);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <header>
+    <div class="brand">
+      <a href="https://ibb.co/ZzFwFTTR" target="_blank" rel="noopener noreferrer">
+        <img src="https://i.ibb.co/jkQxQ449/file-00000000081482118b98829581e4c0bf.png" alt="Website Logo" border="0">
+      </a>
+      <div>
+        <h1>AKS Stories</h1>
+        <small style="color: var(--text-muted);">Read • Write • Build Your Website</small>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">1. Read Stories</a>
+      <a href="write.html" class="active">2. Write Story</a>
+      <a href="website.html">3. Get Website (₹200)</a>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <section class="glass-section">
+      <div class="section-header">
+        <span class="badge">Page 2 • Creator Studio</span>
+        <h2>Write & Publish Your Story</h2>
+      </div>
+
+      <form id="storyForm" novalidate>
+        <div class="form-group">
+          <label for="authorName">Your Name <span class="req-star">*</span></label>
+          <input type="text" id="authorName" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="instaId">Instagram ID (Mandatory — Story will not publish without this) <span class="req-star">*</span></label>
+          <input type="text" id="instaId" placeholder="@your_instagram_id" required />
+        </div>
+
+        <div class="form-group">
+          <label for="storyTitle">Story Title <span class="req-star">*</span></label>
+          <input type="text" id="storyTitle" placeholder="Enter your story title" required />
+        </div>
+
+        <div class="form-group">
+          <label for="storyContent">Your Story (Max 15,000 words) <span class="req-star">*</span></label>
+          <textarea id="storyContent" placeholder="Write your story here (up to 15,000 words)..." required></textarea>
+          <div id="wordCounterBar" class="word-counter-bar">
+            <span>Word Count:</span>
+            <span id="wordCountDisplay">0 / 15,000 words</span>
+          </div>
+        </div>
+
+        <button type="submit" id="publishBtn" class="btn">Publish Story</button>
+      </form>
+
+      <div id="formError" class="error-msg"></div>
+      <div id="storyStatus" class="status-msg">
+        Story published! Redirecting to Read Stories page...
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 <span>AKS Stories</span>. All Rights Reserved. | Read • Write • Custom Websites at ₹200
+  </footer>
+
+  <script>
+    // Soft Glass Tap Sound on any click/tap
+    let audioCtx = null;
+    function playTapSound() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(340, audioCtx.currentTime + 0.07);
+
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.075);
+      } catch (e) {}
+    }
+    document.addEventListener('pointerdown', playTapSound);
+
+    const MAX_WORDS = 15000;
+
+    const storyForm = document.getElementById('storyForm');
+    const storyContentInput = document.getElementById('storyContent');
+    const instaIdInput = document.getElementById('instaId');
+    const wordCountDisplay = document.getElementById('wordCountDisplay');
+    const wordCounterBar = document.getElementById('wordCounterBar');
+    const publishBtn = document.getElementById('publishBtn');
+    const formError = document.getElementById('formError');
+    const storyStatus = document.getElementById('storyStatus');
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).length;
+    }
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.style.display = 'block';
+    }
+
+    function hideError() {
+      formError.style.display = 'none';
+      formError.textContent = '';
+    }
+
+    storyContentInput.addEventListener('input', function () {
+      const words = countWords(this.value);
+      wordCountDisplay.textContent = `${words.toLocaleString()} / 15,000 words`;
+
+      if (words > MAX_WORDS) {
+        wordCounterBar.classList.add('limit-exceeded');
+        showError('Maximum limit of 15,000 words exceeded! Please shorten your story.');
+        publishBtn.disabled = true;
+      } else {
+        wordCounterBar.classList.remove('limit-exceeded');
+        hideError();
+        publishBtn.disabled = false;
+      }
+    });
+
+    instaIdInput.addEventListener('input', function () {
+      if (this.value.trim().replace(/^@+/, '') !== '') {
+        hideError();
+      }
+    });
+
+    storyForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      hideError();
+
+      const author = document.getElementById('authorName').value.trim();
+      const rawInsta = instaIdInput.value.trim();
+      const title = document.getElementById('storyTitle').value.trim();
+      const content = storyContentInput.value.trim();
+      const totalWords = countWords(content);
+
+      const cleanHandle = rawInsta.replace(/^@+/, '').trim();
+
+      if (!cleanHandle) {
+        showError('Instagram ID is mandatory! Your story cannot be published without your Instagram ID.');
+        instaIdInput.focus();
+        return;
+      }
+
+      if (!/^[a-zA-Z0-9._]{1,30}$/.test(cleanHandle)) {
+        showError('Please enter a valid Instagram ID (letters, numbers, periods, or underscores only).');
+        instaIdInput.focus();
+        return;
+      }
+
+      if (!author || !title || !content) {
+        showError('Please fill in your Name, Instagram ID, Story Title, and Story.');
+        return;
+      }
+
+      if (totalWords > MAX_WORDS) {
+        showError('Maximum limit of 15,000 words exceeded!');
+        return;
+      }
+
+      const existingStories = JSON.parse(localStorage.getItem('blueglass_stories')) || [];
+      existingStories.unshift({
+        title: title,
+        author: author,
+        insta: cleanHandle,
+        words: totalWords,
+        content: content
+      });
+      localStorage.setItem('blueglass_stories', JSON.stringify(existingStories));
+
+      storyStatus.style.display = 'block';
+      publishBtn.disabled = true;
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
